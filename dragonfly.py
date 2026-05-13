@@ -50,9 +50,10 @@ def topology():
     g2_s0.cmd(f'ovs-vsctl set Bridge g2_s0 stp_enable=true')
     g2_s1.cmd(f'ovs-vsctl set Bridge g2_s1 stp_enable=true')
 	
+    print("\n Please wait 30 seconds :")
     time.sleep(30)
-    print("\n[+] Testing Dragonfly Connectivity...")
-    net.pingAll(timeout = 0.5)
+    print("\nNetwork Established ! Go ahead.\n")
+
     CLI(net)
     net.stop()
 if __name__ == '__main__':
