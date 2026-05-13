@@ -3,6 +3,7 @@ from mininet.topo import Topo
 from mininet.cli import CLI
 from mininet.node import OVSSwitch
 from mininet.log import setLogLevel
+import time
 
 class Star(Topo):
     def build(self, n=4):
@@ -16,7 +17,11 @@ def run_star():
     net = Mininet(topo=topo, switch=OVSSwitch)
     
     net.start()
-    net.pingAll()
+
+    print("\nPlease wait 10 seconds")
+    time.sleep(10)
+    print("Network Established. Go ahead!")
+
     CLI(net)
 
     net.stop()
